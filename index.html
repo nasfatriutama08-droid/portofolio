@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio & CV - Nasfa Tri Utama</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= SISTEM TEMA (CSS VARIABLES) ================= */
+        :root {
+            /* TEMA TERANG (DEFAULT) */
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --text-meta: #64748b;
+            --accent-blue: #0284c7;
+            --date-bg: #eff6ff;
+            --date-text: #2563eb;
+            --badge-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            /* TEMA GELAP */
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-meta: #94a3b8;
+            --accent-blue: #38bdf8;
+            --date-bg: #1e3a8a;
+            --date-text: #60a5fa;
+            --badge-bg: #0f172a;
+        }
+
+        /* ================= RESET & BASE ================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; transition: background-color 0.3s ease, color 0.3s ease; }
+
+        /* ================= KIRI: SIDEBAR NAVIGASI (TETAP GELAP) ================= */
+        .sidebar {
+            width: 280px; background-color: #0b1120; color: #ffffff; position: fixed;
+            top: 0; left: 0; height: 100vh; padding: 40px 24px; display: flex;
+            flex-direction: column; justify-content: space-between; z-index: 100;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+        }
+        .sidebar-header { text-align: center; }
+        .sidebar-header img {
+            width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+            object-position: top; border: 3px solid #3b82f6; margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .sidebar-header h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; }
+        .sidebar-header p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+        
+        .nav-menu { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 6px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 14px; padding: 12px 16px; color: #94a3b8;
+            text-decoration: none; font-size: 13.5px; font-weight: 500; border-radius: 8px; transition: all 0.25s ease;
+        }
+        .nav-link svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
+        .nav-link:hover, .nav-link.active { color: #ffffff; background-color: #1e293b; transform: translateX(4px); }
+        .nav-link.active { background-color: #2563eb; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+        .nav-link.active svg { transform: scale(1.15); }
+        .sidebar-footer { font-size: 11px; color: #64748b; text-align: center; border-top: 1px solid #1e293b; padding-top: 16px; }
+
+        /* ================= KANAN: KONTEN UTAMA ================= */
+        .main-content { margin-left: 280px; flex: 1; padding: 60px 80px; max-width: 1050px; }
+        section { padding-top: 20px; margin-bottom: 60px; border-bottom: 1px solid var(--border-color); padding-bottom: 50px; transition: border-color 0.3s ease; }
+        section:last-of-type { border-bottom: none; }
+        
+        .section-title { font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; transition: color 0.3s ease; }
+        .section-title::before { content: ""; display: inline-block; width: 8px; height: 24px; background-color: #2563eb; border-radius: 4px; }
+        .body-text { font-size: 14.5px; color: var(--text-muted); line-height: 1.7; text-align: justify; transition: color 0.3s ease; }
+
+        /* KARTU ITEM UMUM */
+        .item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); margin-bottom: 16px; transition: all 0.3s ease; }
+        .item-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+        .item-title { font-size: 16px; font-weight: 700; color: var(--text-main); transition: color 0.3s ease; }
+        .item-date { font-size: 13px; font-weight: 600; color: var(--date-text); background: var(--date-bg); padding: 4px 10px; border-radius: 20px; transition: all 0.3s ease; }
+        .item-org { font-size: 14px; font-weight: 500; color: var(--text-meta); margin-bottom: 12px; transition: color 0.3s ease; }
+
+        /* SKILL GRID */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+        .skill-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .skill-name { font-size: 14px; font-weight: 500; color: var(--text-main); transition: color 0.3s ease; }
+        .skill-badge { font-size: 12px; font-weight: 600; color: var(--text-meta); background: var(--badge-bg); padding: 4px 8px; border-radius: 6px; transition: all 0.3s ease; }
+
+        /* KARTU PROYEK */
+        .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; margin-bottom: 24px; transition: all 0.3s ease; }
+        .project-card img { width: 100%; height: auto; max-height: 400px; object-fit: contain; background-color: var(--badge-bg); border-bottom: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .project-body { padding: 26px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .project-title { font-size: 18px; font-weight: 700; color: var(--accent-blue); line-height: 1.35; margin-bottom: 14px; transition: color 0.3s ease; }
+        .project-meta-row { display: flex; align-items: center; gap: 18px; font-size: 12.5px; color: var(--text-meta); margin-bottom: 8px; font-weight: 500; transition: color 0.3s ease; }
+        .project-meta-item { display: flex; align-items: center; gap: 6px; }
+        .project-meta-item svg { width: 14px; height: 14px; color: var(--text-meta); transition: color 0.3s ease; }
+        .project-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-top: 8px; margin-bottom: 8px; text-align: justify; transition: color 0.3s ease; }
+
+        /* GALERI BUKTI */
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .gallery-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        .gallery-card img { width: 100%; height: 280px; object-fit: contain; background-color: var(--badge-bg); border-bottom: 1px solid var(--border-color); padding: 10px; transition: all 0.3s ease; }
+        .gallery-caption { padding: 16px; }
+        .gallery-title { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; transition: color 0.3s ease; }
+        .gallery-desc { font-size: 12.5px; color: var(--text-meta); transition: color 0.3s ease; }
+
+        /* TOP CONTACT BAR & TOMBOL TEMA */
+        .top-contact-bar { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; background: var(--bg-card); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 40px; font-size: 13px; color: var(--text-meta); transition: all 0.3s ease; }
+        .linkedin-link { color: var(--accent-blue); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: color 0.2s ease; }
+        .linkedin-link:hover { text-decoration: underline; opacity: 0.8; }
+        
+        /* DESAIN TOMBOL SAKLAR TEMA */
+        .theme-toggle-btn {
+            margin-left: auto; /* Mendorong tombol ke ujung kanan */
+            background: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        @media print {
+            body { background: #ffffff; color: #000; }
+            .sidebar, .theme-toggle-btn { display: none; }
+            .main-content { margin-left: 0; padding: 0; max-width: 100%; }
+            .top-contact-bar { margin-bottom: 20px; border: none; padding: 0; }
+            section { margin-bottom: 25px; border-bottom: none; padding-bottom: 10px; }
+            .item-card, .project-card { border: none; padding: 0; box-shadow: none; margin-bottom: 12px; }
+            .gallery-grid { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGASI (Tetap Elegan & Gelap) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="nasfa.jpg" alt="Nasfa Tri Utama">
+            <h2>Nasfa Tri Utama</h2>
+            <p>Electronics Engineering Technology</p>
+
+            <ul class="nav-menu">
+                <li><a href="#summary" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Summary</a></li>
+                <li><a href="#experience" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>Experience</a></li>
+                <li><a href="#education" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>Education</a></li>
+                <li><a href="#projects" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>Projects</a></li>
+                <li><a href="#certificates" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>Certificates</a></li>
+                <li><a href="#skills" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Skills</a></li>
+                <li><a href="#appendix" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>Documentation</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">Politeknik Negeri Semarang<br>D-4 Electronics Engineering Tech</div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        
+        <!-- BAGIAN KONTAK DENGAN TOMBOL TEMA BARU -->
+        <div class="top-contact-bar">
+            <span>📞 08895046866</span>
+            <span>✉️ nasfatriutama08@gmail.com</span>
+            <span>📍 Kota Semarang, Jawa Tengah</span>
+            <a href="https://www.linkedin.com/in/nasfa-tri-utama08" target="_blank" class="linkedin-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                LinkedIn Profile
+            </a>
+            
+            <!-- TOMBOL DARK MODE -->
+            <button id="themeToggleBtn" class="theme-toggle-btn">
+                <span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+
+        <section id="summary">
+            <h2 class="section-title">Summary</h2>
+            <p class="body-text">6th-semester Electronics Engineering Technology (D-4) student at Polines with a 3.48 GPA, focusing on instrumentation, robotics, and 3D design (Autodesk Inventor). Experienced in assembling circuits (wiring) and programming devices such as Arduino, ESP32, ESP8266, and Raspberry Pi. I am accustomed to integrating all these elements into precise robotic units, automated control systems, and loT-connected devices. I am particularly interested in circuit wiring and 3D design (Autodesk Inventor).</p>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Experience</h2>
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-title">Research and Development (R&D) Intern</div>
+                    <div class="item-date">01/2026 - 02/2026</div>
+                </div>
+                <div class="item-org">CV. Sarana Cipta Media (Semarang Trainer Center)</div>
+                <p class="body-text">Conducted research and development for a 4-axis robot, including body design using 3D printing technology and the integration of servo motors on each axis.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="item-card">
+                <div class="item-header"><div class="item-title">Electronics Engineering Technology</div><div class="item-date">08/2023 - 07/2027</div></div>
+                <div class="item-org">Politeknik Negeri Semarang - Diploma 4</div>
+            </div>
+            <div class="item-card">
+                <div class="item-header"><div class="item-title">Mathematics and Natural Sciences</div><div class="item-date">07/2020 - 07/2023</div></div>
+                <div class="item-org">SMA Negeri 12 Semarang</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            
+            <div class="project-card">
+                <img src="projects1.png" alt="ESP32 Transporter Robot">
+                <div class="project-body">
+                    <div>
+                        <h3 class="project-title">Design and Development of an ESP32-Based Transporter Robot</h3>
+                        <div class="project-meta-row">
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <span>on going</span>
+                            </div>
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+                                <span>IDR 1,700,000</span>
+                            </div>
+                        </div>
+                        <div class="project-meta-row" style="margin-bottom: 12px;">
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <span>Role: Member</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">Engineered a transporter robot utilizing an ESP32 microcontroller as the central processing unit. The robot's locomotion system is driven by N20 gear motors for efficient movement, while the custom 3D-printed gripper mechanism is accurately actuated by a servo motor to facilitate reliable object handling and transport.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="projects2.jpg" alt="PID Water Level Control Trainer">
+                <div class="project-body">
+                    <div>
+                        <h3 class="project-title">Design and Development of a PID Water Level Control Trainer Rig</h3>
+                        <div class="project-meta-row">
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <span>2025</span>
+                            </div>
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                <span>Microcontroller: Arduino Nano</span>
+                            </div>
+                        </div>
+                        <div class="project-meta-row" style="margin-bottom: 12px;">
+                            <div class="project-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <span>Role: Mechanical 3D Designer (Autodesk Inventor)</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">Engineered the complete 3D CAD mechanical assembly and component architecture for an educational Proportional-Integral-Derivative (PID) fluid level control rig using Autodesk Inventor. The system operates as a closed-loop trainer driven by an Arduino Nano, regulating a DC water pump to maintain precise fluid setpoints. Optimized the structural frame, transparent acrylic reservoirs, and electronic mounting ergonomics to bridge theoretical control loops into a robust physical apparatus.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates">
+            <h2 class="section-title">Certificates</h2>
+            <div class="item-card">
+                <div class="item-header"><div class="item-title">Kampus Merdeka: R&D Intern - (Grade: Good)</div><div class="item-date">03/2026</div></div>
+                <div class="item-org">CV. Sarana Cipta Media</div>
+            </div>
+            <div class="item-card">
+                <div class="item-header"><div class="item-title">Industrial Automation Technician Training</div><div class="item-date">08/2026</div></div>
+                <div class="item-org">LSP Politeknik Negeri Semarang (Polines)</div>
+            </div>
+            <div class="item-card">
+                <div class="item-header"><div class="item-title">Committee Member - Academic Field Study (KKL)</div><div class="item-date">02/2026</div></div>
+                <div class="item-org">Electronics Engineering Technology Program, Polines</div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item"><span class="skill-name">Circuit Wiring & Assembly</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">Autodesk Inventor</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">English</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">Internet of Things (IoT)</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">Microcontroller (Arduino, ESP)</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">Instrumentation & Calibration</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">C/C++ Programming</span><span class="skill-badge">Intermediate</span></div>
+                <div class="skill-item"><span class="skill-name">Robotic Prototyping</span><span class="skill-badge">Intermediate</span></div>
+            </div>
+        </section>
+
+        <section id="appendix">
+            <h2 class="section-title">Visual Proof & Verification</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="robot.png" alt="4-Axis Robotic Prototype">
+                    <div class="gallery-caption">
+                        <div class="gallery-title">4-Axis Robotic Prototype</div>
+                        <div class="gallery-desc">3D printed mechanical body assembly & Arduino Uno integration.</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="foto sertifikat.jpeg" alt="Official Internship Certificate">
+                    <div class="gallery-caption">
+                        <div class="gallery-title">Official Internship Certificate</div>
+                        <div class="gallery-desc">Certificate of completion for R&D internship at CV. Sarana Cipta Media (Grade: Good).</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="sertifikat_pelatihan.jpg" alt="Industrial Automation Training Certificate">
+                    <div class="gallery-caption">
+                        <div class="gallery-title">Industrial Automation Technician</div>
+                        <div class="gallery-desc">Official certification of training from LSP Politeknik Negeri Semarang.</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="sertifikat_panitia.jpg" alt="Committee Member Certificate">
+                    <div class="gallery-caption">
+                        <div class="gallery-title">Academic Field Study (KKL) Committee</div>
+                        <div class="gallery-desc">Official recognition for committee contribution in the Electronics Engineering program.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // LOGIKA MENU NAVIGASI (ACTIVE STATE SAAT SCROLL)
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // ================= LOGIKA DARK MODE & LIGHT MODE =================
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        
+        // Cek memory browser (localStorage) apakah user sebelumnya milih Dark Mode
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light Mode';
+        }
+
+        // Fungsi saat tombol diklik
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            
+            if (theme === 'dark') {
+                // Berubah ke Terang
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                // Berubah ke Gelap
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        });
+    </script>
+</body>
+</html>
